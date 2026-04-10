@@ -1,0 +1,224 @@
+package org.example;
+
+//// problem 5
+//import javafx.application.Application;
+//import javafx.stage.Stage;
+//import javafx.geometry.Insets;
+//import javafx.geometry.Pos;
+//import javafx.scene.Scene;
+//import javafx.scene.layout.VBox;
+//import javafx.scene.paint.Color;
+//import javafx.scene.shape.Circle;
+//import javafx.scene.text.Font;
+//import javafx.scene.text.FontWeight;
+//import javafx.scene.text.Text;
+//
+//
+//
+//public class Main extends Application {
+//    @Override
+//    public void start(Stage primaryStage){
+//        Circle redLight = new Circle(30);
+//        Circle yellowLight = new Circle(30);
+//        Circle greenLight = new Circle(30);
+//
+//        redLight.setFill(Color.RED);
+//        yellowLight.setFill(Color.YELLOW);
+//        greenLight.setFill(Color.GREEN);
+//
+//        applyStroke(redLight);
+//        applyStroke(yellowLight);
+//        applyStroke(greenLight);
+//
+//        redLight.setOpacity(1.0);
+//        yellowLight.setOpacity(0.3);
+//        greenLight.setOpacity(0.3);
+//
+//        Text statusText = new Text("Stop");
+//        statusText.setFont(Font.font("System", FontWeight.BOLD, 18));
+//        statusText.setFill(Color.WHITE);
+//
+//        VBox root = new VBox(5);
+//        root.setPadding(new Insets(20));
+//        root.setAlignment(Pos.CENTER);
+//
+//        root.getChildren().addAll(redLight, yellowLight, greenLight, statusText);
+//
+//        Scene scene = new Scene(root, 200, 350);
+//        scene.setFill(Color.DARKGRAY);
+//
+//        root.setBackground(null);
+//
+//        primaryStage.setTitle("Traffic Light");
+//        primaryStage.setScene(scene);
+//        primaryStage.show();
+//    }
+//    private void applyStroke(Circle circle) {
+//        circle.setStroke(Color.DARKGRAY);
+//        circle.setStrokeWidth(2);
+//    }
+//    public static void main(String[] args) {
+//        launch(args);
+//    }
+//}
+//
+
+// problem 6
+
+
+//import javafx.application.Application;
+//import javafx.geometry.Insets;
+//import javafx.geometry.Pos;
+//import javafx.scene.Scene;
+//import javafx.scene.layout.VBox;
+//import javafx.scene.paint.Color;
+//import javafx.scene.shape.Rectangle;
+//import javafx.scene.text.Font;
+//import javafx.scene.text.FontWeight;
+//import javafx.scene.text.Text;
+//import javafx.stage.Stage;
+//
+//public class Main extends Application {
+//
+//    @Override
+//    public void start(Stage primaryStage) {
+//        double r = 0.23;
+//        double g = 0.65;
+//        double b = 0.98;
+//
+//        Color customColor = new Color(r, g, b, 1);
+//        Rectangle preview = new Rectangle(200, 200);
+//        preview.setFill(customColor);
+//
+//
+//        Text rLabel = new Text(String.format("R: %.2f", r));
+//        Text gLabel = new Text(String.format("G: %.2f", g));
+//        Text bLabel = new Text(String.format("B: %.2f", b));
+//
+//        String hex = String.format("#%02X%02X%02X",
+//                (int) (r * 255),
+//                (int) (g * 255),
+//                (int) (b * 255));
+//        Text hexLabel = new Text(hex);
+//        hexLabel.setFont(Font.font("System", FontWeight.BOLD, 18));
+//
+//        VBox root = new VBox(8);
+//        root.setPadding(new Insets(20));
+//        root.setAlignment(Pos.CENTER);
+//        root.getChildren().addAll(preview, rLabel, gLabel, bLabel, hexLabel);
+//
+//        Scene scene = new Scene(root, 300, 400);
+//        primaryStage.setTitle("Color Mixer");
+//        primaryStage.setScene(scene);
+//        primaryStage.show();
+//    }
+//
+//    public static void main(String[] args) {
+//        launch(args);
+//    }
+//}
+
+// problem 7
+
+//import javafx.application.Application;
+//import javafx.geometry.Insets;
+//import javafx.geometry.Pos;
+//import javafx.scene.Scene;
+//import javafx.scene.control.Label;
+//import javafx.scene.layout.BorderPane;
+//import javafx.scene.layout.GridPane;
+//import javafx.scene.layout.HBox;
+//import javafx.scene.paint.Color;
+//import javafx.scene.text.Font;
+//import javafx.scene.text.FontWeight;
+//import javafx.stage.Stage;
+//
+//public class Main extends Application {
+//
+//    @Override
+//    public void start(Stage primaryStage) {
+//        BorderPane root = new BorderPane();
+//
+//
+//        HBox topBox = new HBox();
+//        topBox.setPadding(new Insets(12));
+//        topBox.setStyle("-fx-background-color: #2C3E50;");
+//        Label nameLabel = new Label("Newuu");
+//        nameLabel.setTextFill(Color.WHITE);
+//        nameLabel.setFont(Font.font("System", FontWeight.BOLD, 16));
+//        topBox.getChildren().add(nameLabel);
+//        root.setTop(topBox);
+//
+//
+//        GridPane centerGrid = new GridPane();
+//        centerGrid.setHgap(10);
+//        centerGrid.setVgap(10);
+//        centerGrid.setPadding(new Insets(20));
+//
+//        centerGrid.add(new Label("Student:"), 0, 0);
+//        centerGrid.add(new Label("Jaloliddin Nizomov"), 1, 0);
+//        centerGrid.add(new Label("Year:"), 0, 1);
+//        centerGrid.add(new Label("2026"), 1, 1);
+//        centerGrid.add(new Label("GPA:"), 0, 2);
+//        centerGrid.add(new Label("1.5"), 1, 2);
+//
+//        root.setCenter(centerGrid);
+//
+//
+//        Label footer = new Label("New Uzbekistan University");
+//        footer.setPadding(new Insets(8));
+//        footer.setMaxWidth(Double.MAX_VALUE);
+//        footer.setAlignment(Pos.CENTER);
+//        footer.setStyle("-fx-background-color: #ECF0F1; -fx-font-size: 13;");
+//        root.setBottom(footer);
+//
+//        Scene scene = new Scene(root, 400, 250);
+//        primaryStage.setTitle("Profile Card");
+//        primaryStage.setScene(scene);
+//        primaryStage.show();
+//    }
+//
+//    public static void main(String[] args) {
+//        launch(args);
+//    }
+//}
+
+// problem 8
+
+
+//import javafx.application.Application;
+//import javafx.scene.Scene;
+//import javafx.scene.layout.Pane;
+//import javafx.scene.paint.Color;
+//import javafx.scene.shape.Line;
+//import javafx.stage.Stage;
+//
+//public class Main extends Application {
+//
+//    @Override
+//    public void start(Stage primaryStage) {
+//        Pane root = new Pane();
+//        Line line = new Line(0, 0, 0, 0);
+//
+//
+//        line.endXProperty().bind(root.widthProperty());
+//        line.endYProperty().bind(root.heightProperty());
+//
+//
+//        line.setStroke(Color.GREEN);
+//        line.setStrokeWidth(3);
+//
+//        root.getChildren().add(line);
+//
+//
+//        Scene scene = new Scene(root, 400, 300);
+//        primaryStage.setTitle("Diagonal Line");
+//        primaryStage.setScene(scene);
+//        primaryStage.show();
+//    }
+//
+//    public static void main(String[] args) {
+//        launch(args);
+//    }
+//}
+//
